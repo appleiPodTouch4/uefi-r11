@@ -109,3 +109,20 @@ unpacks it again and compares every part.
 * Advanced Logger and the Tools menu entry for log export without a UART.
 * ACPI tables — not needed: UniXNU hands XNU an ADT, and nothing else consumes ACPI
   on this target.
+
+## Integration status (2026-12-09)
+
+The UEFI firmware and DarwinBoot handoff chain (passive eMMC warm handoff,
+`SimpleFbDxe` framebuffer, and the 4 MiB Data seed passed via
+`/chosen/memory-map/RAMDisk`) now boots iOS 16.5 (XNU 8796) end to end through
+IOKit storage bring-up, APFS container synthesis, and read-write `/private/var`
+Data volume mount (`diag125`):
+
+```text
+part mnt /dev/disk3s1(Data/9AFDD6E6) e1=0 e2=0 e3=-1 km=-1/0
+data1 st=4 err=0 vp=0 de=0 bs=73 wt=2 fn=apfs
+```
+
+Kernel stays live (`procs=2`, `launchd` running). Boot image:
+`boot-control/boot-r11-data-diag125.img`
+(`sha256 2ada4726da449abb40d9dc5c1ea4d9a465e1409c101a6338759c6e5efcf9ab70`).
