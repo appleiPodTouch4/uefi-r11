@@ -126,3 +126,11 @@ data1 st=4 err=0 vp=0 de=0 bs=73 wt=2 fn=apfs
 Kernel stays live (`procs=2`, `launchd` running). Boot image:
 `boot-control/boot-r11-data-diag125.img`
 (`sha256 2ada4726da449abb40d9dc5c1ea4d9a465e1409c101a6338759c6e5efcf9ab70`).
+
+## iOS 16.5 Lock Screen milestone (2026-12-20)
+
+Without further changes to this UEFI tree (all board files match
+`uefi-r11-base` byte-for-byte), the `unixnu-r11` kernel/display stack
+(`90762e3`) now boots iOS 16.5 (20F66) through `SpringBoard`/`backboardd` to
+the live lock screen (`Wednesday, December 31` / `4:05`, battery indicator,
+`0` kernel panics, `SWAP c=12 ok=12 rej=0`).
